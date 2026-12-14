@@ -1,0 +1,852 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,booktabs,array,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\low}{\underline p}
+\newcommand{\high}{\overline p}
+\newcommand{\vk}{v_*}
+\newcommand{\Fplus}{\phi}
+\newcommand{\Fminus}{\psi}
+\newcommand{\tcut}{\mathcal T}
+\input{tables.tex}
+\newcommand{\tnote}[1]{\par\smallskip\begingroup\parindent=0pt\rightskip=0pt\leftskip=0pt\parfillskip=0pt plus 1fil\fontsize{10.8bp}{14.5bp}\selectfont #1\par\endgroup}
+\setlength{\abovedisplayskip}{6bp}
+\setlength{\belowdisplayskip}{6bp}
+\hypersetup{pdftitle={Pivotal orders and the incidence of liquidity fees},pdfauthor={Zirun Nie}}
+
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Pivotal orders and the incidence of liquidity fees\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+14 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+A single redemption can shift the cost of selling assets from continuing investors to everyone who redeemed that day. We study a fund with a binding fee threshold as the largest order tends to zero. Every Nash equilibrium has the same limiting net outflow. Yet the same investor population can support strict equilibria with sharply different probabilities of a fee. We characterize those probabilities jointly with the distribution of cash needs among sellers. With different order sizes, a low probability of charging the fee can require an inefficient allocation of cash. The decisive scale is how much uncertainty remains when investors trade, measured in units of a single order. Independent private needs select a unique limiting incidence under a support condition. Four US money market fund filings illustrate the separate roles of gross and net redemptions in assessing the cost borne by sellers.
+
+\section{One more redemption}\label{sec:intro}
+
+Suppose that a fund will meet \$5 billion of net redemptions by selling a slice of its portfolio. It expects \$1 million of trading costs. If \$3 billion came in on the same day, sellers who took out \$8 billion can cover the cost at 1.25 basis points. If the fund charges no fee, the investors left with \$95 billion bear just over a tenth of a basis point each. Now suppose that one more redemption can switch the fund from the second arrangement to the first. How much does a seller have to value cash to submit that order?
+
+There are three answers, depending on what the other investors do. Far below the threshold, a sale avoids dilution. Far above it, a sale pays the charge. At the threshold, the investor can face the fee upon selling \emph{and} dilution upon staying. No single realized price describes both choices. The difference matters even for small orders. If aggregate selling settles near the threshold, reducing the size of each order also reduces the distance a single order must move the fund to change the rule.
+
+The distinction has a concrete counterpart in US money market funds. One part of the mandatory fee rule tests net redemptions. A second part compares costs with the gross value of shares redeemed. A subscription offsets the demand for asset sales without reducing the set of sellers who would pay. The example above uses a fund of \$100 billion. Under a strict 5\% test the example sits exactly on the no-fee side. A redemption of one more dollar would move roughly \$1 million from one group of investors to another, conditional on the stated costs and full information about the flows.
+
+We study one simultaneous decision. A mass of investors can sell or stay. The fund learns any residual orders after these decisions. Investors value immediate cash differently. At the threshold let \(f\) denote the fee per dollar sold and \(h\) the dilution per dollar retained, both taken from the side on which the respective cost applies. Write \(v_*\) for the value at the margin if the investors who need cash most sell first. A price taker who expects a fee with probability \(p\) sells when the value of cash exceeds \(fp-h(1-p)\). Equating this expression to \(v_*\) gives the benchmark
+\[
+             \pi=\frac{b}{f+h}, \qquad b=v_*+h.
+\]
+We consider a binding threshold, so \(0<b<f+h\).
+
+Our first result gives the entire set of limiting outcomes when only the largest order is specified. For example, if the unobserved net flow is uniform on an interval one order wide, the possible fee probabilities are exactly
+\begin{equation}\label{eq:intro}
+    \max\{0,(b-f)/h\}\ \le p\le\ \min\{1,b/f\}.
+\end{equation}
+All these probabilities coexist with the same limiting outflow. Given \(p\), everyone with cash value above \(f-h+hp\) must sell and everyone below \(fp-h\) must stay. Any division in between that clears the required volume can occur in the limit. The statement is sharp even along the equal subdivisions of a single fund when the required fraction of sellers is irrational. For general log-concave flow densities, two shifts of the same distribution replace the endpoints in \eqref{eq:intro}.
+
+Two features of this result are important for interpretation. First, the interval is asymmetric. Its upper and lower endpoints satisfy
+\[
+                         f\high+h\low=b .
+\]
+When a small share of assets is redeemed, \(f\) can be much larger than \(h\). In that case the price-taking probability lies close to the upper endpoint and can substantially overstate actual incidence. Second, equal volume and equal expected fees can mask different allocations of cash. We give the largest loss from assigning the same volume to investors who value it less.
+
+The sharper result fixes the entire distribution of order sizes. Suppose relative sizes stay bounded away from zero and share no common grid in the limit. With sufficiently broad cash values in each size class, the resulting interval can be approached in every sufficiently large fund (Theorem~\ref{thm:hetero}). Consider a fund with 10,000 large investors and 70,710 smaller ones. In our example two strict equilibria differ in expected outflows by about \$173,000 on \$100 billion. Expected fees differ by \$346,000. At the lower incidence some small investors must sell despite valuing cash less than large holders who stay. This reverses the implication of the equal-order model, in which the highest values can always be served first.
+
+We next change the time at which investors learn about flows. A uniform shock that vanishes in asset units but spans many individual orders selects \(\pi\) when it arrives after decisions. Reveal that same shock just before investors trade. If \(v_*<f-h\), the fee probability tends to zero. If \(v_*>f-h\), it tends to one. Between these experiments, residual uncertainty of one order gives a distribution of probabilities that we derive explicitly. In the opening example with \(v_*=0.5\) basis points, \(\pi=44.66\%\). With a uniformly distributed position of the threshold between adjacent order totals and one order of residual uncertainty, the average is \(11.72\%\).
+
+Finally, we let cash needs be private. In symmetric Bayesian equilibrium the uncertainty about other investors' choices suffices to select \(\pi\), even with no exogenous noise. We show when this conclusion extends to asymmetric equilibria. The alternative is quite restrictive. In the limit, some investors always sell and the rest always stay, with the same distribution of cash needs on each side. A condition on the support of needs rules out this alternative.
+
+
+\subsection{Relation to earlier work}
+
+Capponi, Glasserman and Weber \cite{cap} study the feedback between redemptions and illiquid asset sales. Lewrick and Schanz \cite{ls} combine a global game with evidence on swing pricing. Keshav \cite{keshav} studies the allocation of dilution costs through liquidity fees. Huang and Keister \cite{hk} ask which fee policies prevent preemptive runs in a dynamic model with a continuum of investors. Matta, Oostdam and Perotti \cite{mop} study the design and allocation of contingent fees. Here we take the fee rule as given and hold the date of trade fixed. We ask who pays at the threshold itself, where a small investor can face two different fee regimes in the two actions under comparison.
+
+The small-order limit also raises a question in large games. With continuous congestion costs a vanishingly small player's direct effect on costs vanishes under familiar regularity conditions. Cominetti, Scarsini, Schröder and Stier-Moses \cite{com} establish convergence results for mixed equilibria in that setting. A discontinuity makes it important to retain information about the side from which a flow approaches its limit. Kets and Voorneveld \cite{kv} characterize equilibria in a binary minority game. The fund problem has different values for each player, unequal stakes and two different costs at the switch. We preserve the two counterfactual probabilities for each investor. A shift inequality for log-concave densities then gives bounds that can be realized without perturbing either the payoff rule or the distribution of cash needs.
+
+\section{Net sales of assets and gross sales of shares}\label{sec:model}
+
+\subsection{The fee rule}
+
+Under the US rule for a money market fund outside the retail and government categories, the usual mandatory trigger is daily net redemptions \emph{exceeding} 5\% of net assets. The board may choose a lower threshold. The calculation uses flow information available within a reasonable time after the last net asset value computation of the day. A fee applies to all shares redeemed at prices computed that day. The estimate covers the cost of selling a pro rata slice of the portfolio to meet net redemptions, with spread, other trading costs and applicable price impact. The adopting release explains why the cost is allocated over gross redemptions \cite[pp.~74--75, n.~209]{sec}.
+
+The fund may omit a fee below one basis point of the value redeemed. A basis point (bp) is \(10^{-4}\) of the amount in question. When a good-faith estimate supported by data is unavailable, a 1\% default applies. There are also provisions for discretionary fees \cite{cfr}. We model the estimated-cost branch, omit discretionary fees, set the flow threshold at \(\theta\) and use the exemption whenever available. This last convention distinguishes equality at the cost floor from equality at the flow threshold.
+
+Normalize initial net assets to one. Let \(d\) denote net redemptions and \(s\ge0\) subscriptions. Gross redemptions are \(r=d+s\). Write \(C(d)\) for the cost of selling the requisite securities, in bp of initial assets. We assume that realized liquidation costs equal estimated costs, sellers receive the unswung price less any fee, and subscriptions participate in subsequent dilution. Put
+\[
+     J(d)=\frac{C(d)}{d+s},\qquad L(d)=\frac{C(d)}{1-d},\qquad
+     I(d)=\one_{\{d>\theta,\ J(d)\ge \tau\}},\quad \tau=1\ {\rm bp}.
+\]
+The fee per dollar sold and the loss per dollar left in the fund are
+\begin{equation}\label{eq:cost}
+            F(d)=I(d)J(d),\qquad H(d)=(1-I(d))L(d).
+\end{equation}
+The identity \((d+s)F(d)+(1-d)H(d)=C(d)\) accounts for every dollar of liquidation expense, including the share borne by investors who never make a strategic choice.
+
+Suppose \(C\) is continuous, increasing and convex with \(C(0)=0\). For positive \(d\), \(J(d)\) is nondecreasing since both \(C(d)/d\) and \(d/(d+s)\) are. Assume the active region has an interior lower boundary \(d_*\). It consists of all \(d>d_*\), possibly including \(d_*\). For \(C(d)=\lambda d\) with \(\lambda>\tau\),
+\begin{equation}\label{eq:trigger}
+             d_*=\max\{\theta,\tau s/(\lambda-\tau)\}.
+\end{equation}
+At \(\lambda=2\) bp a subscription of 3\% leaves the 5\% flow trigger decisive. A subscription of 7\% moves the boundary to 7\%. In the first case the boundary itself is free of the mandatory fee. In the second it is charged. Both conventions will be allowed below.
+
+The two costs at the switch satisfy
+\begin{equation}\label{eq:ratio}
+             f=J(d_*),\qquad h=L(d_*),\qquad
+             \frac{h}{f}=\frac{d_*+s}{1-d_*}.
+\end{equation}
+In particular the relative size of the two incentives is pinned down by the two groups over which the same cost might be spread. We require \(f,h>0\).
+
+\subsection{Orders and the binding condition}
+
+In economy \(n\), investor \(i\) has \(m_i>0\) dollars per dollar of initial assets and must submit a single order for all or none of that position. The strategic positions sum to \(a>0\) and \(u_n=\max_i m_i\to0\). We suppress the index \(n\) on positions and choices. Let \(B_i\) be one for sale and zero for retention. Net redemptions are
+\begin{equation}\label{eq:flow}
+      X=\sum_i m_i B_i,\qquad d=d_0+X+\epsilon_n .
+\end{equation}
+The remaining holders supply gross redemptions \(d_0+s+\epsilon_n\). The exogenous shock is independent of play and observed after orders. We assume \(\|\epsilon_n\|_\infty\to0\), \(d_0>0\) and \(d_0+s+a<1\). These restrictions keep sales feasible and \(d\) in a compact subinterval of \((0,1)\) for all sufficiently large \(n\). A deterministic \(o(1)\) change in \(d_0\) is allowed where specified. Payoffs per dollar are
+\[
+                v_i-F(d)\quad\text{upon sale},\qquad -H(d)\quad\text{upon retention}.
+\]
+The value \(v_i\), measured in bp, includes the private benefit of immediate liquidity net of the value of continued investment. It may be negative. Positions and values are public until Section~\ref{sec:private}. We consider Nash equilibrium with independent randomization. The orders that an investor can place, and the absence of a second trading date, are material restrictions.
+
+Let \(V\) be a continuous strictly decreasing function on \([0,a]\). The mass of investors with value greater than \(z\) converges to
+\[
+                   Q(z)=\left|\{t\in[0,a]:V(t)>z\}\right|.
+\]
+Here \(|\cdot|\) is length. More explicitly, \(\sum_i m_i\one_{\{v_i>z\}}\to Q(z)\) for every \(z\), and values are uniformly bounded. Thus \(V\) is inverse demand indexed by dollars of strategic capital. Put
+\[
+ x_*=d_*-d_0\in(0,a),\qquad q=x_*/a,\qquad v_*=V(x_*).
+\]
+Our single-crossing conditions are
+\begin{equation}\label{eq:binding}
+ \begin{aligned}
+    -h &< v_* < f,\\
+    V(x)&>-L(d_0+x) &&(0\le x<x_*),\\
+    V(x)&< J(d_0+x) &&(x_*< x\le a).
+ \end{aligned}
+\end{equation}
+The last inequality follows from monotonicity. For the second it suffices that \(V+L(d_0+\cdot)\) be decreasing up to \(x_*\). It rules out an additional low-sale equilibrium sustained by small dilution. The results are local to a binding threshold in this economic sense.
+
+The fee event is \(\{I(d)=1\}\), with equilibrium probability \(p_n\). The amount \(b=v_*+h\) measures how much the net benefit of the marginal sale must fall from its value just below the threshold. The benchmark \(\pi=b/(f+h)\) assigns the same probability to the fee event upon selling and upon retaining. In the game these probabilities generally differ.
+
+\section{What a reported zero fee reveals}\label{sec:edgar}
+
+How large can the distinction between gross and net redemptions be near the statutory threshold? The SEC reports a fifth percentile of daily flows of \(-3.5\%\) for institutional prime funds and \(-3.7\%\) with institutional tax-exempt funds included, using data on 1,228 days from December 2016 to October 2021 \cite[Table~14]{sec}. These figures give historical context. Our narrower exercise uses gross orders in four subsequent public filings and keeps subscriptions and redemptions separate.
+
+\subsection{A paired comparison}
+
+We use four single-class Form N-MFP reports of Fidelity Revere Street Trust \cite{form,records}. The cases were selected from publicly indexed reports for two series with large gross flows. Both are cash management vehicles for affiliated investors (Item A.21). Both are nonretail. Cash Central reports the prime category, Tax-Free Cash Central the other tax-exempt category. The trust's disclosures describe the fee calculation \cite{trust}. The restricted clientele matters. Investor composition is associated with substantial differences in flow volatility across funds \cite{fed}. We use the cases to measure the two denominators, with no inference about frequencies in the fund population.
+
+\begin{table}[htbp]
+\centering
+\caption{Four reports with no liquidity fee in Item A.22}\label{tab:sources}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Series & Month & Flows & Paired & Out & Assets & In & Redeemed\\
+\midrule
+\SourceRows
+\bottomrule
+\end{tabular}
+\tnote{Flows counts dates in Item B.7. Paired counts those also present in Item A.13. Out counts positive net redemptions. Assets are month-end series net assets (A.16). The last two columns give monthly gross subscriptions and redemptions. Dollar amounts are billions. Cash denotes Fidelity Cash Central Fund and Tax-free denotes Fidelity Tax-Free Cash Central Fund.}
+\end{table}
+
+For each date, let \(S\) and \(R\) be gross subscriptions and redemptions in dollars and \(D=R-S\). Item B.7 uses trade dates and includes dividend reinvestments. The daily records add to the reported monthly totals to the cent in all eight comparisons. There are 87 flow records. July 3, 2026 has zero on each side and no corresponding liquidity observation. It is retained in the monthly checks and omitted from the paired calculations. Of the 86 paired observations, 46 have \(D>0\).
+
+For a common scale within a report, divide by month-end net assets \(A\). Gross redemptions were 8.75\% of \(A\) on April 13, 2026 in Cash Central and 8.62\% on May 7, 2025 in Tax-Free Cash Central. The corresponding net figures were 4.52\% and 8.58\%. The ordering reverses and the two dates lie on opposite sides of 5\% on this scale. On July 30, 2026, subscriptions absorbed about two fifths of nearly 10\% gross redemptions. Treating gross sales as asset sales would substantially overstate the amount of cash to be raised.
+
+\subsection{A sensitivity calculation with a sharp boundary}
+
+The actual decision uses its own asset base and the information available at the time. Let these inputs be \(A',R',S'\). As a second scale use \(M\), the larger of the current and preceding reported within-month dollar values of weekly liquid assets from A.13. On the first paired date use the current value alone. These amounts are available day by day and the reported weekly liquid share is 99\% or 100\% in the paired records. \(M\) and \(A\) are proxies. Neither supplies the decision-time denominator.
+
+Consider the explicit stress region
+\begin{equation}\label{eq:box}
+   0<A'\le(1+\delta)M,\qquad (1-\eta)R\le R'\le R,\qquad
+                      0\le S'\le S .
+\end{equation}
+The two slack parameters cover a larger asset base and a shortfall in known redemptions, respectively. The region presumes that available orders are a subset of the filed totals. Subsequent cancellations or changes to the treatment of orders could violate it. We do not estimate these slacks. For \(R>0\), the strict flow test holds everywhere in this region precisely when
+\begin{equation}\label{eq:eta}
+       \eta < \eta_{\rm crit}=1-\frac{S+\theta(1+\delta)M}{R}.
+\end{equation}
+Indeed the smallest dollar excess over the flow threshold occurs at \(R'=(1-\eta)R,\ S'=S,\ A'=(1+\delta)M\). Equality fails the strict test.
+
+On the positive side of that test, let \(\lambda'\) denote estimated cost in bp per net dollar to be raised. A zero fee under the modeled rule requires
+\begin{equation}\label{eq:boundary}
+      \lambda'< \tau\frac{R'}{R'-S'}
+                 \ \le\ \tau\frac{(1-\eta)R}{(1-\eta)R-S}.
+\end{equation}
+The ratio decreases with \(R'\) and increases with \(S'\), so the same corner attains the right bound. Thus any fixed \(\lambda'\) strictly below that bound is consistent with a zero fee at some point of the region, provided the flow test is robust. This is a conditional restriction on a cost estimate. The strict inequality is material because equality at the de minimis floor requires charging under this convention.
+
+\begin{table}[htbp]
+\centering
+\caption{Three net outflows under alternative measurement assumptions}\label{tab:stress}
+\setlength{\tabcolsep}{3.8pt}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Date & \(R/A\) & \(S/A\) & \(D/A\) & \(M\) & \(d_{\rm lo}\) & \(\eta_{\rm crit}\) & \(K_0\) & \(K_\eta\)\\
+\midrule
+\StressRows
+\bottomrule
+\end{tabular}
+\tnote{Ratios through \(\eta_{\rm crit}\) are percentages except \(M\) in billions of dollars. The lower net rate is \(d_{\rm lo}=((1-\eta)R-S)/((1+\delta)M)\) on these dates. The last two columns give the upper cost boundary in \eqref{eq:boundary} at zero and 2.5\% missing redemptions, in bp per net dollar. The denominator stress is \(\delta=5\%\) and the flow test uses \(\theta=5\%\). The first two rows are Tax-Free Cash Central. The third is Cash Central.}
+\end{table}
+
+The same three dates exceed 5\% under \(D/A\), under \(D/M\), and throughout \eqref{eq:box} with \(\delta=5\%\) and \(\eta=2.5\%\). None uses the first-date convention. July 30 is the most sensitive. With a 5\% allowance on \(M\), missing about 3.51\% of gross redemptions would suffice to reach the flow boundary. On both May dates the corresponding margin exceeds 28\%.
+
+At the reported flows the cost that would produce a one-bp charge per gross dollar ranges from 1.0045 to 1.6722 bp per net dollar. A hypothetical cost of 1.3 bp per net dollar would clear the cost floor on the two May dates and miss it in July. All four reports record no fee. The filings do not give the intraday information set, liquidation estimates or individual cash needs. In particular, they do not identify a strategic response, the applicable branch of the rule on those dates, or a violation. We turn to the separate equilibrium question of what can happen when a switch binds.
+
+\section{The joint limit of fees and cash allocations}\label{sec:joint}
+
+Rank the strategic investors in decreasing order of \(v_i\), breaking ties arbitrarily. Give investor \(i\) a rank interval \(I_i\subset[0,a]\) of length \(m_i\) in that order. A sale fills the entire interval. The resulting random measure on ranks has density \(\sum_i B_i\one_{I_i}\). We use weak convergence in probability of these measures, meaning convergence of the integral of every continuous test function. A limiting density \(y(t)\) describes the fraction selling near rank \(t\).
+
+Measure the residual uncertainty in units of the largest order. For our main theorem let
+\[
+                 \epsilon_n=-u_n Y ,
+\]
+where \(Y\) has distribution function \(G\) and a log-concave density positive on the interior of a bounded interval \([\alpha,\beta]\), zero outside. The sign convention makes the probability of a fee at a given excess of \(z\) orders equal to \(G(z)\). Extend the quantile continuously by \(G^{-1}(0)=\alpha\), \(G^{-1}(1)=\beta\). Define
+\begin{align}
+        \psi(p)&=G(G^{-1}(p)-1), & \phi(p)&=G(G^{-1}(p)+1), \label{eq:shift}\\
+        \ell(p)&=fp+h\psi(p)-h, & U(p)&=f\phi(p)+hp-h. \label{eq:price}
+\end{align}
+These functions put a price on the risk of being pivotal. At an interior \(p\), \(\psi(p)\) is the fee probability after withdrawing one sell order from a fixed total with probability \(p\). Adding an order gives \(\phi(p)\). When the total itself is random, the same functions give one-sided bounds.
+
+\begin{theorem}[Fee incidence and allocation]\label{thm:joint}
+Under \eqref{eq:binding}, for any sequence of Nash equilibria with any order sizes as above, \(X\to x_*\) in probability. Every subsequential limit of the probability and sale measure has the form \((p,y(t)\,\dd t)\) with
+\begin{equation}\label{eq:inc}
+            \ell(p)\le v_* \le U(p)
+\end{equation}
+and, up to null sets,
+\begin{equation}\label{eq:alloc}
+ \begin{gathered}
+ 0\le y(t)\le1,\qquad \int_0^a y(t)\,\dd t=x_*,\\
+ y(t)=1\ \text{if }V(t)>U(p),\qquad
+ y(t)=0\ \text{if }V(t)<\ell(p).
+ \end{gathered}
+\end{equation}
+Conversely, if \(q\) is irrational, one sequence of economies with equal orders \(u_n=a/n\) and \(v_j=V((j-\tfrac12)u_n)\) attains every such pair along subsequences of pure equilibria. If \(q\) is rational, the converse holds allowing a deterministic adjustment to \(d_0\) of at most one order in each economy.
+
+For the endpoints take any \(r\) satisfying
+\begin{equation}\label{eq:r}
+                     fG(r)+hG(r-1)=b .
+\end{equation}
+Then \eqref{eq:inc} is exactly \(p\in[\low,\high]\), where
+\[
+           \low=G(r-1),\qquad \high=G(r),\qquad
+           \pi=\frac{f\high+h\low}{f+h}.
+\]
+The endpoints are independent of the choice of root.
+\end{theorem}
+
+In particular, expected aggregate fees converge along such a subsequence to \(p C(d_*)\) in bp of initial assets. The remaining investors absorb \((1-p) C(d_*)\). For any rank interval \(B\), expected fees on its sold positions converge to \(fp\int_B y(t)\,\dd t\). This follows from concentration of the amount sold by the group and boundedness of the charge. It remains true even when the action of a particular member of that group can switch the regime.
+
+\subsection{Concentration on a discontinuity}
+
+We first prove the volume assertion for any independent shock with \(\|\epsilon_n\|_\infty\to0\), allowing a point mass at zero. Write \(\rho_i=\Prb(B_i=1)\). Independence gives
+\begin{equation}\label{eq:var}
+        \operatorname{Var}(X)=\sum_i m_i^2\rho_i(1-\rho_i)\le a u_n.
+\end{equation}
+The same bound multiplied by \(\|g\|_\infty^2\) holds for the sale integral of a bounded test function \(g\). Hence an expected sale measure and its realization have the same subsequential limits in probability. The expected measures have densities between zero and one, so their weak limits do as well.
+
+Take a subsequence with \(\E X\to x\). Forcing any one choice changes total volume by at most \(u_n\), uniformly over investors. If \(x<x_*\), each forced total is below the switch with probability tending to one. Uniform continuity of the costs on this side and boundedness on the whole domain imply that the expected gain from selling is \(v_i+L(d_0+x)+o(1)\), uniformly in \(i\). By \eqref{eq:binding}, an interval of ranks of length strictly greater than \(x\) has strictly positive gain bounded away from zero. Their entire mass must sell, a contradiction. If \(x>x_*\), the gain is \(v_i-J(d_0+x)+o(1)\), and strictly fewer than \(x\) dollars can sell. This includes the boundary cases \(x=0,a\). Thus \(x=x_*\).
+
+\subsection{Two counterfactual prices}
+
+Let \(d_i^j\) be the net redemption if we set \(B_i=j\) while leaving everyone else's actions and the shock fixed, and write \(p_i^j=\Prb(I(d_i^j)=1)\). Independence lets us use these probabilities to evaluate deviations. Monotonicity gives
+\begin{equation}\label{eq:bounds}
+        p_i^0\le p_n=(1-\rho_i)p_i^0+\rho_i p_i^1\le p_i^1 .
+\end{equation}
+By concentration, \(d_i^j\) converges to \(d_*\) uniformly in probability. Continuity of \(J,L\) through the switch gives the uniform expansion
+\begin{equation}\label{eq:counter}
+       c_i:=\E[F(d_i^1)-H(d_i^0)]
+            =fp_i^1+hp_i^0-h+o(1).
+\end{equation}
+An investor selling with positive probability has \(v_i\ge c_i\). An investor staying with positive probability has \(v_i\le c_i\). In particular, even without a density assumption, \eqref{eq:bounds} puts \(c_i\) between \(fp_n-h\) and \(f+hp_n-h\), up to vanishing errors. Market clearing already gives \eqref{eq:intro} as an outer bound.
+
+\begin{lemma}[Shifting a random order total]\label{lem:shift}
+The map \(\psi\) is convex and \(\phi\) is concave. If \(T\) is any real random variable and \(p=\E G(T)\), then
+\[
+                     \E G(T-1)\ge\psi(p),\qquad
+                     \E G(T+1)\le\phi(p).
+\]
+\end{lemma}
+\begin{proof}
+Write \(g\) for the density. Where both arguments are interior, the derivative of \(\phi\) at \(G(t)\) equals \(g(t+1)/g(t)\). Concavity of \(\log g\) makes this ratio nonincreasing in \(t\). It drops to zero when the upper argument leaves the support. The ratio \(g(t-1)/g(t)\) for \(\psi\) is nondecreasing, starting at zero if the lower argument is outside. Continuity at the joining points and the endpoint conventions extend the claim to \([0,1]\). This is the elementary location-shift property also used in statistical testing \cite[Prop.~A.3]{drs}. Pointwise,
+\(G(t-1)\ge\psi(G(t))\) and \(G(t+1)\le\phi(G(t))\), with equality for \(t\in[\alpha,\beta]\). Jensen's inequality proves both claims.
+\end{proof}
+
+In the theorem let \(T=(d_0+X-d_*)/u_n\), before the shock. Then \(p_n=\E G(T)\). Removing a sale lowers \(T\) by at most one, and adding a sale raises it by at most one. Lemma~\ref{lem:shift} yields
+\[
+     \psi(p_n)\le p_i^0\le p_n\le p_i^1\le\phi(p_n).
+\]
+Substitution in \eqref{eq:counter} puts every threshold in \([\ell(p_n),U(p_n)]\) up to \(o(1)\). The empirical rank values converge to \(V(t)\) at each interior rank, by strict decrease, continuity and convergence of the upper tails. On compact interior rank intervals the convergence is uniform, by monotonicity. Applying the strict best responses first on closed subintervals with a strict margin, then taking their union, gives \eqref{eq:alloc}. The total sold is \(x_*\), so \(Q(U(p))\le x_*\le Q(\ell(p))\), equivalent to \eqref{eq:inc}.
+
+To compute the endpoints, put \(D_G(t)=fG(t)+hG(t-1)\). This continuous function increases weakly from zero to \(f+h\). At any two roots of \(D_G(t)=b\), both summands agree separately. For \(0<p<1\), \eqref{eq:inc} reads
+\[
+               D_G(G^{-1}(p))\le b\le D_G(G^{-1}(p)+1).
+\]
+By continuity this holds at the endpoints with our conventions as well. For interior \(p\) the first inequality holds exactly when \(p\le G(r)\), since increasing \(G^{-1}(p)\) past \(r\) strictly increases the first summand whenever \(p>G(r)\). The second holds exactly when \(p\ge G(r-1)\), using the second summand. The formulas also follow directly at \(p=0,1\). Since \(b\) is interior and the density is positive on its support, \(\low<\high\). This proves necessity and the endpoint formulas.
+
+\section{Attainment with equal orders}\label{sec:attain}
+
+The upper and lower bounds originated in two different deviations. We now realize both at once. A single realized count determines the entire set of possible sellers.
+
+\subsection{A finite test}
+
+For \(n\) equal orders of size \(u=a/n\), write
+\[
+  d_j=d_0+ju+\epsilon_n,\qquad
+  c_j=\E F(d_j)-\E H(d_{j-1}) \qquad (1\le j\le n).
+\]
+These are costs of switching from retention to sale given \(j-1\) other sales. Order values so that \(v_1\ge\cdots\ge v_n\).
+
+\begin{lemma}\label{lem:finite}
+There is a pure equilibrium. A count \(k\) occurs in pure equilibrium exactly when
+\begin{equation}\label{eq:k}
+                    v_k\ge c_k,\qquad v_{k+1}\le c_{k+1},
+\end{equation}
+omitting an inequality with an out-of-range subscript. At this count each seller must have value at least \(c_k\), and each remaining investor value at most \(c_{k+1}\). These conditions suffice.
+\end{lemma}
+\begin{proof}
+A seller compares the charge at \(k\) with the retention cost at \(k-1\). A holder compares the charge at \(k+1\) with the retention cost at \(k\). These are all possible unilateral deviations. The existence of \(k\) sellers and \(n-k\) holders meeting these requirements implies \eqref{eq:k}. Conversely the first \(k\) ranks can sell under \eqref{eq:k}. Take the index just before the first \(j\) with \(v_j<c_j\), or take \(n\) if there is none.
+\end{proof}
+
+This argument does not require monotonicity of the \(c_j\). Even if they decrease before the switch, the two consecutive inequalities test a count exactly. If \(L\) is Lipschitz with constant \(K\) on the feasible range, then \(c_{j+1}-c_j\ge-Ku\). Indeed, \(F\) is nondecreasing and \(H\) can increase by at most \(Ku\) over a step. Thus a rank-value decline greater than \(Ku\) per order gives a unique pure count except for indifference between two adjacent counts.
+
+\subsection{Choosing a position on the grid}
+
+Write \(\kappa_n=(d_*-d_0)/u=nq\). If \(k-\kappa_n\to t\), the probability at count \(k\) tends to \(G(t)\). The adjacent deviation costs satisfy
+\begin{align}
+          c_k &\longrightarrow D_G(t)-h, \nonumber\\
+          c_{k+1}&\longrightarrow D_G(t+1)-h . \label{eq:adj}
+\end{align}
+For example, a seller pays with probability \(G(k-\kappa_n)\) upon selling but suffers dilution with probability \(1-G(k-1-\kappa_n)\) upon staying. The errors from replacing the conditional costs by \(f,h\) vanish uniformly for bounded \(k-\kappa_n\).
+
+Fix \(p\in(\low,\high)\) and set \(t=G^{-1}(p)\). Then
+\[
+             D_G(t)<b<D_G(t+1).
+\]
+For irrational \(q\), the fractional parts of \(nq+t\) come arbitrarily close to zero from above \cite{weyl}. Along such a subsequence set \(k=\lfloor nq+t\rfloor\). If changes in \(d_0\) are allowed, take the same \(k\) and replace \(d_0\) by \(d_*-u(k-t)\), changing it by less than \(u\). Either construction gives \(k-\kappa_n\to t\) with the appropriate \(\kappa_n\). Both marginal values converge to \(v_*\). Lemma~\ref{lem:finite} therefore applies with strict inequalities for all sufficiently large indices. At this count the two limiting costs in \eqref{eq:adj} are precisely \(\ell(p)\) and \(U(p)\).
+
+It remains to realize an arbitrary allocation. Write
+\[
+       m=Q(U(p)),\qquad e=Q(\ell(p)),\qquad m<x_*<e .
+\]
+The first \(m_n\) dollars, comprising the ranks with \(v_j>c_{k+1}\), must sell. The first \(e_n\) dollars, those with \(v_j\ge c_k\), are eligible to sell. Here \(m_n\to m,\ e_n\to e\) by continuity of the tail. Fill the first \(m_n\) dollars, leave ranks beyond \(e_n\) empty and choose exactly \(k-m_n/u\) orders in between.
+
+For precision, partition \([0,a]\) into \(J_n\to\infty\) intervals of equal length with \(J_n u\to0\). In each interval choose as many optional orders as the integer part of the prescribed optional mass divided by \(u\), truncating at availability. Intervals crossing \(m,e,m_n,e_n\) and rounding together cost at most \(O(a/J_n+J_nu)+|m_n-m|+|e_n-e|\) in mass. Adjust \(o(1)\) additional mass anywhere in the optional region to obtain the required count. This is possible by \eqref{eq:k}. Uniform continuity of test functions gives weak convergence to \(y(t)\,\dd t\).
+
+At an endpoint take interior probabilities converging to it. For a prescribed endpoint allocation, impose the new forced and excluded regions, then remove or add optional mass until its integral is \(x_*\). This changes the density in \(L^1\) by at most twice the sum of the two boundary displacements. They tend to zero by continuity of \(Q,\ell,U\). A diagonal subsequence proves joint attainment at the endpoint. This completes Theorem~\ref{thm:joint}.
+
+\subsection{Uniform residual flows and a bound without a density}
+
+Let \(Y\) be uniform on \([-w/2,w/2]\). Write \(\omega=\min(1,1/w)\). The two shifts become \(\psi(p)=\max(0,p-\omega)\) and \(\phi(p)=\min(1,p+\omega)\). Consequently
+\begin{equation}\label{eq:uniform}
+\begin{aligned}
+  \low&=\max\{0,(b-f)/h,(b-f\omega)/(f+h)\},\\
+  \high&=\min\{1,b/f,(b+h\omega)/(f+h)\}.
+\end{aligned}
+\end{equation}
+At any positive width no greater than one order this gives \eqref{eq:intro}. For a wider distribution the width of the incidence interval is at most \(1/w\). It equals \(1/w\) when neither of the shifted probabilities is clipped at the relevant endpoint.
+
+There is a useful interpretation that requires no specification of the flow density. Suppose the probability that changing one order changes the fee event is at most \(\omega+o(1)\) for every investor outside a set of positions of vanishing total mass. In symbols, \(p_i^1-p_i^0\le\omega+o(1)\) there. From \eqref{eq:bounds} we recover the same bounds on \(p_i^0,p_i^1\) as under uniform noise. Thus \eqref{eq:uniform} and \eqref{eq:alloc} remain sharp outer bounds for this entire class. For \(0<\omega\le1\), uniform noise of width \(1/\omega\) orders attains them. At \(\omega=0\) the interval collapses to \(\pi\) and only the first \(x_*\) ranks sell.
+
+Two sufficient conditions for that collapse are worth distinguishing. First, let \(\epsilon_n=\sigma_n Z\) with \(Z\) bounded and continuously distributed, \(\sigma_n\to0\) and \(u_n/\sigma_n\to0\). Conditional on all other actions, at most the mass of an interval of length \(u_n/\sigma_n\) under the law of \(Z\) is pivotal. Uniform continuity of its distribution function makes this vanish. Second, even with no exogenous shock, let
+\[
+          s_n^2=\sum_i m_i^2\rho_i(1-\rho_i),\qquad u_n/s_n\to0 .
+\]
+The centered sum of the other investors' sales, divided by its standard deviation, converges to a standard normal by the Lindeberg central limit theorem. The largest centered term is bounded by \(u_n\) and omitting any one investor removes at most \(u_n^2/4\) of variance. This argument holds along every sequence of omitted investors, hence uniformly. Convergence of distribution functions to a continuous limit is uniform. The mass of any interval of length \(u_n\) in the original sum therefore vanishes, including its endpoints. Conditioning on any independent shock preserves the bound.
+
+\section{The allocation cost at a fixed fee probability}\label{sec:welfare}
+
+At any given count, replacing a seller with a higher-value investor leaves the charge, dilution and trading costs unchanged. The gain is the difference in cash values times order size. This suggests a welfare comparison requiring no assumption about the socially optimal amount of liquidation. We compare allocations of a given volume and count liquidation costs only once.
+
+\begin{proposition}\label{prop:loss}
+For a feasible limiting \(p\) put \(m=Q(U(p))\) and \(e=Q(\ell(p))\). The sharp range of losses in cash value relative to the first \(x_*\) ranks selling is
+\begin{equation}\label{eq:loss}
+      0\ \le \mathcal L\le
+          \int_m^{x_*}\big[V(t)-V(t+e-x_*)\big]\,\dd t .
+\end{equation}
+When \(V\) has constant slope \(-\gamma<0\), the upper bound equals
+\(\gamma(x_*-m)(e-x_*)\). It is positive precisely when some higher-value holders and lower-value sellers can exchange a positive mass.
+\end{proposition}
+\begin{proof}
+The rank-value step functions converge in \(L^1\) to \(V\), by boundedness and pointwise convergence at interior ranks. Consequently the limiting cash value is \(\int_0^a V(t)y(t)\,\dd t\). With ranks below \(m\) forced in and ranks above \(e\) excluded, the best use of the remaining \(x_*-m\) dollars is the left end of \([m,e]\). The least valuable use is the right end. To verify the latter statement, subtract the indicator of \([e-x_*+m,e]\) from the optional allocation. The difference has zero integral and is nonnegative on the left, nonpositive on the right. Multiplication by \(V(t)-V(e-x_*+m)\) gives a nonnegative integral. The same comparison at the other end proves optimality. Subtracting the two totals gives \eqref{eq:loss}. Convex combinations of these allocations satisfy \eqref{eq:alloc} and attain every intervening value by Theorem~\ref{thm:joint}.
+\end{proof}
+
+The comparison identifies an effect of strategic ordering that survives after controlling for the amount sold and the incidence of its cost. It also identifies a limitation of unilateral equilibrium. When a high-value holder and a low-value seller can coordinate a swap with a side payment, both can gain. Ruling out such swaps at equal order size selects the sorted allocation at each feasible count. The probability interval survives that restriction, since the sorted allocation itself supports every feasible limiting probability.
+
+\section{Several fee probabilities in the same fund}\label{sec:hetero}
+
+Equal orders put aggregate sales on a grid. For most positions of the trigger on that grid there is just one pure equilibrium count. Variation across subdivisions might therefore appear essential to the incidence interval. It ceases to be essential once sufficiently different sizes of orders can be exchanged near the margin.
+
+Suppose the relative order sizes \(\lambda_i=m_i/u_n\) lie in \([\lambda_0,1]\) for some \(\lambda_0>0\). Retain the hypotheses of Theorem~\ref{thm:joint} and suppose that
+\[
+               \mu_n=\sum_i m_i\delta_{(v_i,\lambda_i)}
+                        \ \Longrightarrow\ \mu .
+\]
+This is the joint distribution of values and relative order sizes weighted by dollars, of total mass \(a\). Its value marginal has tail \(Q\). Write \(S\) for the support of its size marginal. We make two assumptions.
+\begin{enumerate}
+\item For almost every size under this marginal, the conditional distribution of values is atomless and gives positive probability to every open subinterval of \([-h,f]\).
+\item No positive number \(c\) has \(S\subset c\mathbb Z\).
+\end{enumerate}
+The first assumption allows larger orders to have systematically different values. The second holds for every infinite support in this bounded interval, or for two limiting sizes with irrational ratio. It concerns the limiting sizes. In each finite economy the dollar orders may be integer multiples of a common unit.
+
+For a given relative size \(\lambda\), make the shifts in \eqref{eq:shift} by \(\lambda\) instead of one and put
+\begin{equation}\label{eq:het}
+ \begin{aligned}
+ \ell_\lambda(p)&=fp+hG(G^{-1}(p)-\lambda)-h,\\
+ U_\lambda(p)&=fG(G^{-1}(p)+\lambda)+hp-h.
+ \end{aligned}
+\end{equation}
+Write \(M(p)=\mu\{v>U_\lambda(p)\}\) and \(E(p)=\mu\{v>\ell_\lambda(p)\}\).
+
+\begin{theorem}[Different order sizes]\label{thm:hetero}
+The possible limiting fee probabilities are precisely the interval
+\begin{equation}\label{eq:hetset}
+                     M(p)\le x_*\le E(p).
+\end{equation}
+It contains \(\pi\) in its interior. At such a \(p\), the possible limiting joint sale measures are exactly \(z(v,\lambda)\,\dd\mu\) of total mass \(x_*\) with \(0\le z\le1\), \(z=1\) for \(v>U_\lambda(p)\) and \(z=0\) for \(v<\ell_\lambda(p)\), almost everywhere.
+
+The outer bounds hold for arbitrary mixed equilibria. For every pair in the stated set there are strict pure equilibria approaching that pair in \emph{every sufficiently large economy of the given sequence}. In particular, two distinct interior probabilities can be approached by different equilibria of the very same funds. No adjustment of the other redemptions or choice of subsequence is required.
+\end{theorem}
+
+\begin{proof}
+The concentration bound applies to test functions of both value and size. The expected sale measure is dominated by \(\mu_n\), hence its weak limit is dominated by \(\mu\). In Lemma~\ref{lem:shift} replace the shift by \(\lambda_i\) for order \(i\). The cutoffs in \eqref{eq:counter} lie between \(\ell_{\lambda_i}(p_n)\) and \(U_{\lambda_i}(p_n)\), up to a uniform \(o(1)\). These two surfaces are continuous and have zero mass by conditional atomlessness. Strict deviations on their two outer sides give the stated restrictions on the limiting measure.
+
+Both \(M\) and \(E\) are continuous and strictly decreasing since both prices rise strictly in \(p\) and the conditional distributions charge the intervening bands. At \(\pi\), the strict inequalities
+\(\ell_\lambda(\pi)<v_*<U_\lambda(\pi)\) hold for every size. Hence \(M(\pi)<x_*<E(\pi)\). The two price surfaces are separated by a strictly positive minimum at any fixed \(p\), by compactness and the lower bound on relative sizes.
+
+Fix \(0<p<1\) with both inequalities in \eqref{eq:hetset} strict, and set \(t=G^{-1}(p)\). A pure allocation with realized excess \(T=(d_0+X-d_*)/u_n\) close to \(t\) has the following feature. A seller's deviation cutoff is
+\[
+                   fG(T)+hG(T-\lambda_i)-h+o(1)
+\]
+and a holder's is \(fG(T+\lambda_i)+hG(T)-h+o(1)\), uniformly for \(T\) in a bounded neighborhood. Consequently, for each sufficiently small \(\zeta>0\), it suffices to secure
+\begin{equation}\label{eq:margin}
+   \begin{aligned}
+   v_i&\ge\ell_{\lambda_i}(p)+\zeta &&\text{for all sellers},\\
+   v_i&\le U_{\lambda_i}(p)-\zeta &&\text{for all holders},\\
+   |X-x_*-u_nt|&<\varepsilon u_n ,
+   \end{aligned}
+\end{equation}
+where \(\varepsilon>0\) is sufficiently small given \(\zeta\) and \(n\) is sufficiently large. Uniform continuity then makes every response strict. Choose \(\zeta\) less than a quarter of the minimum price separation. At these tightened boundaries there is still slack in both volume inequalities, by continuity and strict feasibility.
+
+We give the rounding step in detail. First consider the additive subgroup of \(\mathbb R\) generated by \(S\). If it were not dense, the infimum of its positive elements would be positive. Indeed steps of arbitrarily small positive size approximate every real number by integer multiples. A positive infimum would be attained, since differences of sufficiently close elements of a minimizing sequence must vanish. Division by the minimum would then put every generator on one lattice, contrary to assumption. Thus the subgroup is dense.
+
+By compactness of \([-1,1]\), there is a finite list of integer combinations of finitely many distinct sizes \(s_1,\ldots,s_J\in S\) approximating every number in \([-1,1]\) to within \(\varepsilon/2\). Let \(K\ge1\) bound the sum of the absolute coefficients in each combination. Use disjoint neighborhoods of these sizes of radius less than \(\varepsilon/(2K)\). Each neighborhood contains positive limiting mass of optional orders satisfying
+\[
+        \ell_\lambda(p)+2\zeta<v<U_\lambda(p)-2\zeta .
+\]
+This follows from the support and conditional probability assumptions. By weak convergence and \(u_n\to0\), for all large \(n\) we can reserve \(2K\) such orders in each neighborhood. Provisionally sell \(K\) and hold \(K\) there. The reserved mass is \(o(1)\).
+
+Outside the reserve, impose the first two constraints in \eqref{eq:margin}. Approximate the target sale measure by choosing free orders cell by cell in a finite partition of the compact value-size rectangle into sets of small diameter with null boundaries. In each cell take the target sold mass, clipped to the interval from forced to eligible mass in that cell. Starting from its forced sales, add optional orders up to that target with error at most \(u_n\). For a fixed partition, as \(n\to\infty\) the total clipping error is bounded in the limit by the mass in the two bands swept out by tightening the constraints. These bands have mass tending to zero as \(\zeta\downarrow0\). Indeed away from them the target already meets both constraints. Partition boundaries can be chosen outside the at most countable set of marginal atoms.
+
+There is positive mass of unreserved optional orders available in each direction near the target volume, by strict feasibility. Change the allocation among these orders in a single direction until its volume first comes within \(u_n\) of \(x_*+u_nt\). This changes at most the initial volume error plus \(u_n\) in mass. The signed residual in units of \(u_n\) now lies in \([-1,1]\). Take the approximating combination from the finite list. A positive coefficient adds sales from the corresponding reserved holders, a negative one removes them from the reserved sellers. Substituting the actual relative sizes changes the sum by less than \(\varepsilon/2\). This gives the last inequality in \eqref{eq:margin} and preserves the first two. All deviations are strictly unprofitable.
+
+For a sequence \(\zeta\downarrow0\), take partition diameters and \(\varepsilon\) tending to zero as well. Each stage works for \emph{all} \(n\) beyond some index. Increasing those indices if necessary and using successive stages gives a full sequence converging to the prescribed measure and probability. At endpoints of \eqref{eq:hetset} approximate by strict interior probabilities. Impose the new forced and excluded regions, and restore total mass using the optional region. As in Section~\ref{sec:attain}, the \(L^1(\mu)\) change vanishes by continuity of both boundaries in measure. A second diagonal choice proves the assertion there as well.
+\end{proof}
+
+\subsection{A lower bound on misallocation}
+
+Let \(\lambda_{\min}=\min S\). The efficient allocation at the fixed volume sells exactly the values above \(v_*\). It is feasible at \(p\) if and only if
+\begin{equation}\label{eq:sorted}
+       \ell_{\lambda_{\min}}(p)\le v_*\le U_{\lambda_{\min}}(p).
+\end{equation}
+Indeed the price band widens with order size, so these inequalities suffice. If one fails, it fails on a neighborhood of the smallest size, and a positive mass of values is forced onto the wrong side of \(v_*\). The cash-value loss is then strictly positive in every equilibrium approaching that probability. For example, if \(U_{\lambda_{\min}}(p)<v_*\), the loss is at least
+\[
+             \int_{\{U_\lambda(p)<v<v_*\}}(v_*-v)\,\dd\mu .
+\]
+Each forced dollar displaces a seller worth at least \(v_*\). The exact minimum loss is found by filling all forced sales, then assigning the remaining volume to the highest optional values. The exchange argument of Proposition~\ref{prop:loss} applies to this restricted measure. With equal orders, sorting was always compatible with the limiting fee probability. Different sizes can make the incidence of a fee informative about the efficiency of the allocation.
+
+\section{When investors learn about the flow}\label{sec:timing}
+
+The interval in Theorem~\ref{thm:joint} compares possible limits. To give its points probabilities one needs a distribution for the position of the threshold relative to the grid of possible aggregate sales. This section supplies two experiments that generate a uniform position. The first uses successive equal subdivisions. The second varies the amount already known to the market. We restrict attention here to pure equilibria of equal orders with the midpoint values in Theorem~\ref{thm:joint}.
+
+\subsection{A distribution over adjacent totals}
+
+Suppose that a public adjustment \(\Delta_n\) to \(d_0\) is known before orders, with \(\|\Delta_n\|_\infty\to0\). The residual shock is still \(-uY\), independent of \(\Delta_n\). Write \(\kappa=(x_*-\Delta_n)/u\). At a realized public adjustment, investors know the position of \(\kappa\), but have yet to learn \(Y\). Let \(P_n\) denote the fee probability conditional on the public adjustment in any chosen pure equilibrium of that subgame.
+
+\begin{theorem}[Timing and incidence]\label{thm:phase}
+Suppose the root \(r\) of \eqref{eq:r} is unique. If the fractional part of \(\kappa+r\) converges in distribution to a uniform variable \(U_0\) on \([0,1]\), then
+\begin{equation}\label{eq:phase}
+                       P_n\ \Longrightarrow\ G(r-U_0).
+\end{equation}
+With no public adjustment and \(q\) irrational, the same law is the limit of the empirical distributions giving equal weight to each subdivision size \(n\le N\) as \(N\to\infty\). In either case the support is \([\low,\high]\).
+
+If the only shock is \(\sigma_n Z\), where \(Z\) is uniform on \([-1,1]\), \(\sigma_n\to0\) and \(\sigma_n/u\to\infty\), then disclosure timing determines the limit as follows.
+\begin{enumerate}
+\item With disclosure after decisions, the fee probability tends to \(\pi\), even allowing mixed play.
+\item With full disclosure before decisions, the fee probability in pure play tends to zero for \(b<f\), and to one for \(b>f\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The concentration argument in Section~\ref{sec:joint} holds uniformly over the shrinking set of public adjustments. Moreover all pure equilibrium counts have \(k-\kappa\) bounded. Otherwise, along a subsequence with \(k-\kappa\to+\infty\), both neighboring totals are certainly active. Then \(c_k\to f>v_*\), contradicting the first inequality in \eqref{eq:k}. In the negative direction \(c_{k+1}\to-h<v_*\), contradicting the second.
+
+Now \eqref{eq:adj} and the two marginal inequalities imply
+\[
+       D_G(k-\kappa)\le b+o(1),\qquad D_G(k+1-\kappa)\ge b-o(1)
+\]
+uniformly. Uniqueness of \(r\) and compactness give
+\(\kappa+r-1-o(1)\le k\le\kappa+r+o(1)\).
+Except within \(o(1)\) of an integer for \(\kappa+r\), the only choice is
+\[
+       k=\lfloor\kappa+r\rfloor,\qquad
+       P_n=G\big(r-\{\kappa+r\}\big),
+\]
+where braces mean fractional part. The exceptional set has vanishing probability under the stated convergence, by first excluding fixed small neighborhoods of zero and one. For \(\Delta_n=0\), equidistribution of \(nq+r\) gives vanishing frequency by the same argument. The continuous image of the unit interval is the claimed support.
+
+For the timing comparison, delayed disclosure satisfies the small-pivot criterion of Section~\ref{sec:attain}. With early disclosure let \(K\) be the first integer count at which the fee applies. Equality at the boundary is governed by the rule in Section~\ref{sec:model}. Then \(c_K\to f-h\), while the preceding and following costs tend to \(-h\) and \(f\), respectively. Any equilibrium count must be \(K-1\) or \(K\). Indeed at any smaller count a holder at the margin gains by selling, and at any larger count a marginal seller gains by staying, using volume convergence. The sign of \(v_K-c_K\) selects \(K-1\) when \(b<f\), and \(K\) when \(b>f\). All statements hold uniformly over the public shock.
+\end{proof}
+
+For instance, a public adjustment uniform on any shrinking interval whose length divided by \(u\) tends to infinity satisfies the first hypothesis. Partition the scaled interval into full unit intervals and two end pieces. The end pieces have vanishing weight. Thus the empirical averaging over \(n\) has a counterpart in a single market with randomly varying public order totals. The uniform position is an experimental assumption. A record of net sales near 5\% supplies no such distribution on its own.
+
+For uniform residual noise with width \(0<w\le1\) and \(b<f\), \eqref{eq:phase} has density \(w\) on \((0,b/f)\) and an atom \(1-wb/f\) at zero. Its mean is
+\begin{equation}\label{eq:average}
+                \E P=\frac{w}{2}\left(\frac{b}{f}\right)^2 .
+\end{equation}
+Indeed on the part where \(G(r-u')>0\) for \(0\le u'\le1\), the probability equals \(b/f-u'/w\). For \(b>f\) the density is \(w\) on \(((b-f)/h,1)\), with the remaining mass at one. The mean is \(1-w(1-(b-f)/h)^2/2\).
+
+At \(b=f\) the deterministic pivotal investor is asymptotically indifferent. When the support length of \(G\) is below one, \eqref{eq:r} has an interval of roots at this value. Theorem~\ref{thm:joint} still gives both endpoints, zero and one. The phase argument does not select a unique law in the gap. With width exactly one and uniform residual noise the root is unique even at \(b=f\), and \eqref{eq:phase} is uniform on \([0,1]\).
+
+\subsection{How much can an order matter?}
+
+The identity
+\[
+  \high-\low=\Prb(r-1<Y\le r),\qquad
+  \pi-\low=\frac{f}{f+h}(\high-\low)
+\]
+turns a concentration calculation into an incidence calculation. As \(b\) varies over \((0,f+h)\), the largest width is the maximum probability of a unit interval. To see this, vary \(r\) in \eqref{eq:r}. Intervals with positive mass have \(D_G(r)>0\) and \(D_G(r)<f+h\). Every corresponding value of \(b\) is compatible with \eqref{eq:binding} by choosing a sufficiently steep inverse demand, since \(L\) is Lipschitz on a compact interior range for a convex cost.
+
+There is a sharp distribution-free comparison within log-concave densities supported on an interval of length \(w\). Their least possible worst-case width is \(\min(1,1/w)\), attained by the uniform density. For \(w>1\), take a set of length one carrying the highest density values. Unimodality allows it to be an interval, extending along a level set if necessary. Its average density is at least the support average \(1/w\). For \(w\le1\) one interval captures all the mass. The conclusion concerns the largest possible distortion across marginal values, with \(f,h\) held fixed. A concentration comparison at a designated value of \(b\) requires the location of the root as well.
+
+\section{Independent private cash needs}\label{sec:private}
+
+An order may be small compared with the uncertainty generated by investors themselves. Does private information always erase the interval? It does in symmetric equilibrium. In an asymmetric equilibrium there is one other possibility. Almost everyone may have a predetermined role, making aggregate volume predictable even though cash needs are independent.
+
+Consider \(n\) equal positions of size \(u=a/n\). Each investor draws an independent rank \(T_i\) uniformly on \([0,a]\) and privately learns \(V(T_i)\). The distribution and all other parameters are public. An investor knows no other investor's rank. Let \(\rho_{ni}\) denote the unconditional sale probability in a Bayesian Nash equilibrium with independent randomization. Let
+\[
+           \bar\rho_n=\frac1n\sum_i\rho_{ni},\qquad
+           W_n=\sum_i\rho_{ni}(1-\rho_{ni}).
+\]
+Here \(W_n\) is the variance of the number of sales. The empirical sale measure on \emph{realized private ranks} is \(u\sum_i B_i\delta_{T_i}\), where \(B_i\) is the sale indicator defined in \eqref{eq:flow}. In this section residual noise is either \(-uY\) as above or identically zero. With zero noise use the universal outer bounds \(\ell(p)=fp-h\) and \(U(p)=f+hp-h\).
+
+\begin{theorem}[Private information]\label{thm:private}
+In every equilibrium \(\bar\rho_n\to q\). A symmetric equilibrium exists for every feasible \(n\). Along a subsequence on which the fee probability and allocation converge, a further subsequence has one of the following two forms.
+
+\smallskip
+\noindent\emph{Diffuse trading.} If \(W_n\to\infty\), then \(p_n\to\pi\), the first \(x_*\) dollars by private rank sell in the limit, and
+\begin{equation}\label{eq:clt}
+          \sqrt n\,(\bar\rho_n-q)\ \longrightarrow\
+             \sqrt{q(1-q)}\,\Phi^{-1}(\pi),
+\end{equation}
+where \(\Phi\) is the standard normal distribution function. Every symmetric equilibrium has this behavior.
+
+\smallskip
+\noindent\emph{Predetermined trading.} If \(W_n\) is bounded, the limiting sale measure is \(q\,\dd t\) on \([0,a]\). The limiting probability \(p\) must satisfy
+\begin{equation}\label{eq:private}
+                   \ell(p)\le V(a),\qquad U(p)\ge V(0).
+\end{equation}
+The loss relative to sorted sales converges to
+\[
+          \int_0^{x_*} V(t)\,\dd t-q\int_0^a V(t)\,\dd t .
+\]
+With the continuous noise of Theorem~\ref{thm:joint}, every interior probability satisfying \eqref{eq:private} strictly is attainable by assigning fixed roles independent of the private draws, along the same grid subsequences as in that theorem. If the strict region is nonempty, its closure gives the full region \eqref{eq:private}.
+
+In particular, if \(V(0)>f\) or \(V(a)<-h\), only the first alternative occurs, even in asymmetric equilibria.
+\end{theorem}
+
+\begin{proof}
+Independence makes the cutoff \(c_i\) in \eqref{eq:counter} independent of the private draw of investor \(i\). Conditional expected payoffs are affine in the cash value, so the optimal sale decision is \(V(T_i)>c_i\) up to a null set. Thus
+\[
+                   \rho_{ni}=Q(c_i)/a .
+\]
+If all other investors sell with probability \(z\), the number of their sales is binomial. The resulting cutoff is continuous in \(z\), a finite average with polynomial weights. Composing with \(Q/a\) gives a continuous map of \([0,1]\) into itself. Its fixed points are symmetric equilibrium sale probabilities.
+
+Actions are independent before the shock. The concentration argument from \eqref{eq:var} applies without conditioning on types. In any limit with \(a\bar\rho_n\to x<x_*\), the cutoffs converge uniformly to \(-L(d_0+x)\), forcing \(a\bar\rho_n\to Q(-L(d_0+x))>x\). The reverse contradiction holds above \(x_*\). Hence \(\bar\rho_n\to q\).
+
+When \(W_n\to\infty\), the largest order divided by the standard deviation of total sales is \(1/\sqrt{W_n}\). The small-pivot argument after \eqref{eq:uniform} makes all cutoffs \((f+h)p_n-h+o(1)\) uniformly. Since \(\bar\rho_n\to q\in(0,1)\), strict monotonicity identifies their common limit as \(v_*\). Thus \(p_n\to\pi\) and \(\max_i|\rho_{ni}-q|\to0\). For each continuous test function \(g\), the expected sale integral is
+\[
+                    \frac{1}{n}\sum_i\int_0^{a\rho_{ni}}g(t)\,\dd t,
+\]
+and its variance is at most \(a^2\|g\|_\infty^2/n\). This proves sorted allocation. In symmetric equilibrium \(W_n=n\bar\rho_n(1-\bar\rho_n)\to\infty\).
+
+For \eqref{eq:clt}, \(W_n/n\to q(1-q)\). Center the sale count at \(n\bar\rho_n\) and divide by \(\sqrt n\). Lindeberg's theorem gives a centered normal limit with variance \(q(1-q)\). The fee threshold in these units is \(-\sqrt n(\bar\rho_n-q)\) plus a bounded number of orders divided by \(\sqrt n\). The centering term stays bounded since the fee probability tends to a number strictly between zero and one. Along a subsequence with centering \(\sqrt n(\bar\rho_n-q)\to z\), that probability tends to \(\Phi(z/\sqrt{q(1-q)})\). This identifies \(z\) uniquely, including when equality at the boundary can occur in finite games.
+
+If \(W_n\) stays bounded, then
+\[
+   \sum_i\min(\rho_{ni},1-\rho_{ni})\le 2 W_n .
+\]
+Rounding each probability to the nearest endpoint therefore changes only \(O(1)\) orders in expected absolute count. The proportion rounded to one tends to \(q\). The displayed test-function formula and its variance bound give the limiting density \(q\). There exist investors with probabilities approaching one and others approaching zero. For the former the cutoff has limit superior at most \(V(a)\), and for the latter limit inferior at least \(V(0)\). Applying the uniform bounds on cutoffs proves \eqref{eq:private}. The loss follows by inserting the constant density \(q\) in the cash-value integral.
+
+Conversely, in the construction of Section~\ref{sec:attain} with \(0<p<1\), \(c_k\to\ell(p)\) and \(c_{k+1}\to U(p)\). Under strict inequalities even the lowest possible seller value exceeds \(c_k\), and even the highest possible holder value falls below \(c_{k+1}\). Designate any \(k\) investors to sell for every draw. This is an equilibrium for sufficiently large indices. Both \(\ell\) and \(U\) increase strictly and continuously, so a nonempty strict region is dense in the weak region. Diagonal selection gives its endpoints. Finally \(\ell(p)\ge-h\) and \(U(p)\le f\), proving the support test.
+\end{proof}
+
+If the weak region consists of just one point with an equality on each side, the necessity test still applies. Attainment there may require information on the finite costs beyond their limits. At zero exogenous noise the converse for general \(p\) is not asserted. A direct example of predetermined trading in that case is \(-h<V(a)<V(0)< f-h\). The \(K-1\) sellers just below the first charged count prefer the sale for every possible private value, and no holder wishes to activate the fee. The resulting pure equilibrium has zero incidence even though the symmetric equilibrium has limiting incidence \(\pi>0\).
+
+\section{A \$100 billion fund}\label{sec:example}
+
+Return to the example in Section~\ref{sec:intro}. We express incidence and misallocation in dollars. The inputs below are hypothetical. In particular the cost coefficient is not fitted to the three dates in Table~\ref{tab:stress}. Set
+\[
+ \begin{aligned}
+   C(d)&=2d,\quad s=0.03,\quad \theta=0.05,\quad \tau=1,\quad a=0.1,\\
+   q&=\sqrt{2}/4,\quad x_*=aq,\quad d_0=\theta-x_*,\\
+   V(t)&=0.5+\gamma(x_*-t).
+ \end{aligned}
+\]
+The irrational fraction lets us vary the subdivision without moving the trigger. We use \(\gamma=25\) for public needs and compare \(\gamma=5,25\) for private needs. Both satisfy \eqref{eq:binding} since \(L'(d)=2/(1-d)^2\) is below 5 throughout the relevant range. We have
+\[
+     d_*=0.05,\qquad f=5/4,\qquad h=2/19,\qquad
+     b=23/38,\qquad \pi=46/103.
+\]
+On the trigger date the entire liquidation cost is \(0.1\) bp of assets, or \$1 million. Every ten percentage points of incidence reallocates \$100,000 of expected expense between sellers and the investors left in the fund.
+
+\subsection{The width of the possible fee range}
+
+\begin{table}[htbp]
+\centering
+\caption{Limiting incidence with uniform residual noise}\label{tab:width}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Width in orders & Lower probability & Upper probability & Difference\\
+\midrule
+\WidthRows
+\bottomrule
+\end{tabular}
+\tnote{Widths measure the entire support of the unknown flow divided by the common order size. Each probability bound uses \eqref{eq:uniform}. The price-taking probability is 0.44660.}
+\end{table}
+
+With one order of uncertainty the range is \([0,46/95]\). Doubling the width leaves both endpoints unchanged. The probability mass in the neighboring interval still suffices to deter the next holder from selling at the lower endpoint. The lower endpoint starts increasing only when \(w>f/b=95/46\). At a width of 50 orders, the lower bound implies an expected payment by sellers of approximately \$428,155. In contrast, when the one-order experiment has a uniform public grid position, the expected payment averaged across positions is about \$117,230 by \eqref{eq:average}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=10.9cm,y=6.6cm,font=\small]
+ \draw[->] (0,0)--(1.058,0);
+ \draw[->] (0,0)--(0,.60);
+ \node[above right] at (0,.57) {Conditional fee probability};
+ \foreach \x/\t in {0/0,.25/.25,.5/.50,.75/.75,1/1} {
+   \draw (\x,0)--(\x,-.014) node[below] {\t};
+ }
+ \foreach \y/\t in {.1/.1,.2/.2,.3/.3,.4/.4,.5/.5} {
+   \draw (0,\y)--(-.009,\y) node[left] {\t};
+ }
+ \draw[densely dashed] (0,.446602)--(1,.446602);
+ \node[above left] at (1,.446602) {Price-taking benchmark \(\pi\)};
+ \draw[line width=1.15pt] (0,.4842105)--(.4842105,0)--(1,0);
+ \fill (0,.4842105) circle (1.6pt);
+ \fill (.4842105,0) circle (1.6pt);
+ \draw[thin,->] (.464,.285)--(.232,.25);
+ \node[right] at (.464,.285) {One order of noise};
+ \node[above] at (.765,.025) {No fee};
+ \node[below] at (.5,-.073) {Fractional position \(\{\kappa+r\}\)};
+\end{tikzpicture}
+\caption{Orders just below the switch. The solid line is the limiting conditional probability away from a grid tie. The dashed line applies when the pivotal probability vanishes. A uniform position along the horizontal axis puts mass \(49/95\) at zero on the solid line.}\label{fig:phase}
+\end{figure}
+
+\subsection{Finite funds}
+
+For finite \(n\) we integrate both payoffs over the exact uniform interval of length \(u\), splitting it at \(\theta\). On the charged part a primitive of \(J\) is \(2d-2s\log(d+s)\). On the uncharged part a primitive of \(L\) is \(-2d-2\log(1-d)\). We apply Lemma~\ref{lem:finite} to the resulting expected costs. If \(M_k\) investors are required to sell and \(E_k\) are eligible, the loss from the least favorable assignment relative to the best is exactly \(\gamma u^2(k-M_k)(E_k-k)\) for the linear schedule. In the table the deviation costs bracket the marginal values strictly.
+
+\begin{table}[htbp]
+\centering
+\caption{Equal orders, public values, residual width one}\label{tab:pure}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(n\) & Sellers & Net (\%) & Fee probability & Required & Eligible & Loss (\$)\\
+\midrule
+\PureRows
+\bottomrule
+\end{tabular}
+\tnote{Net is the conditional mean \(100(d_0+ku)\). Loss is the largest cash-value shortfall at the equilibrium count, rounded to dollars on \$100 billion. The aggregate strategic position is \$10 billion throughout.}
+\end{table}
+
+Moving from 10,001 to 10,002 positions changes the conditional mean net flow by less than one thousandth of a percentage point. The chance of charging sellers rises from zero to 25.9\%. With 10,002 positions, at least 847 investors must sell and 4,662 are eligible for 3,536 places. Giving optional places to the lowest cash values instead of the highest costs about \$75,665. The aggregate bill is identical under both allocations. The identities of the payers can differ.
+
+The range at a specified probability can remain wide for arbitrarily fine divisions. At \(p=1/4\), the mass required to sell is 0.0085132 of assets, while the eligible mass is 0.0470659. The required total sale is 0.0353553. Proposition~\ref{prop:loss} gives a maximum shortfall of about \$78,584. At \(p=0\) the largest attainable limiting shortfall rises to \$156,094. The latter is an envelope over grid positions. The rows with zero fee probability in Table~\ref{tab:pure} illustrate why a single position need not realize it.
+
+As a check on the averaging experiment, using each integer from 10,000 through 12,047 once produces mean incidence 0.117149 and a fraction 0.515625 of zero-probability cases. The limiting numbers are 0.117230 and 0.515789. These are calculations over order subdivisions, not estimates from historical trading days.
+
+
+\subsection{Two equilibria on a single order book}
+
+Split the strategic capital equally in the limit between two sizes, one and \(\lambda=\sqrt{2}/10\) in units of the larger order. Each group has the same limiting rank distribution with slope \(-25\). Residual noise is uniform over one large order. For the small group, the two shifts of \(p\) are \((p-\lambda)_+\) and \(\min(1,p+\lambda)\). For the large group they are zero and one. The support of \(V\) contains the full range of prices strictly inside it. Thus \(Q(z)=x_*+(v_*-z)/25\) at the relevant cutoffs.
+
+Averaging the two groups' cutoffs in \eqref{eq:hetset} gives
+\[
+       \left[0,\frac{b+h\lambda/2}{f+h/2}\right]=[0,0.470360\ldots].
+\]
+For example the upper endpoint solves \(fp+h(p-\lambda)/2=b\). In contrast, the sorting test \eqref{eq:sorted} gives only
+\[
+      \left[\frac{b-f\lambda}{f+h},\,\frac{b+h\lambda}{f+h}\right]
+       =[0.316165,0.457586]\quad\text{to six places}.
+\]
+
+Consider \(p=0.1\). Small sellers are forced in down to rank \(x_*+\Delta\), where
+\[
+               \Delta=\frac{b-f(0.1+\lambda)-0.1h}{25}
+                         =0.0117184\ldots .
+\]
+They represent half the mass at each rank. The best remaining assignment sells the large positions up to rank \(x_*-\Delta\). This cutoff is feasible since it lies between \(Q(U_1(0.1))\) and \(Q(\ell_1(0.1))\). Relative to full sorting, half of the interval just above \(x_*\) replaces half of the interval just below. The minimum loss is \(25\Delta^2/2\) bp, about \$17,165. Even the best assignment at this incidence has a positive limiting cost.
+
+\begin{table}[htbp]
+\centering
+\caption{Two strict equilibria for each fixed investor population}\label{tab:two}
+\small
+\setlength{\tabcolsep}{4.7pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\multicolumn{2}{c}{Investors} & \multicolumn{2}{c}{Sellers} &
+\multicolumn{2}{c}{Fee probability} & Margin\\
+\cmidrule(r){1-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Large & Small & Large & Small & Target & Actual & bp\\
+\midrule
+\SizeRows
+\bottomrule
+\end{tabular}
+\tnote{Within each investor class the highest values sell. The margin is the smallest expected gain from following the prescribed action over deviating, in bp per dollar. The target guides a finite search. Only the two realized counts and their deviation margins certify an equilibrium.}
+\end{table}
+
+For each large-investor count \(N\), take \(N_s=\lfloor N/\lambda\rfloor\) small investors. The large order is \(u=a/(N+\lambda N_s)\). A class with \(J\) investors receives values \(V(a(j-1/2)/J)\) for \(1\le j\le J\). For each candidate count pair the program integrates the charge and dilution at the aggregate total and again at the totals shifted by each size. Within each class it suffices to test the last seller and the first holder because the deviation price depends only on size and direction.
+
+In the fund with 10,000 large and 70,710 small investors, one strict equilibrium charges a fee with probability 10.02\%. A second charges with probability 44.65\%. The support of residual flows is roughly \$500,000 wide on \$100 billion of assets. Mean dollar outflows differ by about \$173,000. Expected aggregate charges differ by about \$346,000. Moving from one equilibrium to the other changes which side of the switch pays for nearly the same portfolio sale.
+
+\subsection{Public positions and private values}
+
+Table~\ref{tab:private} removes the external shock. For a symmetric sale probability \(z\), the cost of selling relative to staying is
+\[
+       \sum_{j=0}^{n-1} \binom{n-1}{j} z^j(1-z)^{n-1-j} c_{j+1}.
+\]
+We equate this expression to \(V(az)\). The residual decreases strictly in this example. To see why, couple the other \(n-1\) orders at two probabilities \(z_1<z_2\) using common independent uniforms. The expected increase in their number is \((n-1)(z_2-z_1)\). Each step can lower the cutoff by at most \(Ku\), with \(K<\gamma\). This offsets less than the decline \(\gamma a(z_2-z_1)\) of the marginal value. The fee probability uses the binomial law of all \(n\) orders.
+
+\begin{table}[htbp]
+\centering
+\caption{Symmetric private-value equilibrium with no external noise}\label{tab:private}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\(\gamma=5\)} & \multicolumn{3}{c}{\(\gamma=25\)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\(n\) & Sale & Fee & Shift & Sale & Fee & Shift\\
+\midrule
+\PrivateRows
+\bottomrule
+\end{tabular}
+\tnote{Sale is an investor's sale probability \(z\), Fee is the probability of charging that day, and Shift is \(\sqrt n(z-q)\). Their limits are 0.353553, 0.446602 and \(-0.064182\).}
+\end{table}
+
+With \(\gamma=25\), the highest cash value exceeds \(f\) and the lowest is below \(-h\). Every Bayesian equilibrium therefore has diffuse trading in the limit. With \(\gamma=5\) the support is approximately \([0.17678,0.67678]\). Even the highest cash value lies below \(f-h\). An assignment of \(K-1\) fixed sellers avoids the fee with certainty for large \(n\). The limiting loss relative to efficient sorting of the same volume is \(\gamma x_*(a-x_*)/2\), or about \$57,138. If one order of uniform uncertainty is restored, the region \eqref{eq:private} becomes \([0,0.225632]\) to six places. Each probability in this interval can coexist in the limit with assignment by role, while the symmetric equilibrium still selects 0.446602.
+
+\section{Implications and scope}
+
+Two measurements that would be especially valuable for studying the mechanism are the distribution of order sizes and the revision to expected flows between the order deadline and the fee determination. Total daily gross subscriptions and redemptions supply neither measurement. The relevant uncertainty is conditional on the information an investor has when choosing, so a volatile flow that everyone can predict contributes little to the small-pivot criterion.
+
+The comparison also separates who pays from who obtains liquidity. The mean charge borne by sellers depends on \(p\). The loss from directing cash to lower-valued uses can vary even at a fixed \(p\). Observing an aggregate transfer would leave this second margin open. Identifying it would require restrictions on private cash needs or information about orders at the investor level.
+
+Several features of actual funds could change the equilibrium. An investor may be able to split a position, condition a later order on a first pricing cycle, or redeem the day before a charge becomes likely. A common private signal could correlate decisions even after conditioning on public information. The independent-sales variance estimate and the two-action deviation test specify exactly where these extensions would enter. Our results concern the effect of a common fee on simultaneous indivisible orders. They do not rank dynamic fee policies for preventing runs.
+
+\subsection*{Replication}
+
+The archive contains numeric extracts, filing URLs, table source and two standard-library Python programs. The primary program reconciles daily flows to monthly amounts, uses integer cents and rational arithmetic for the stress tests, integrates the finite payoffs and solves the private-value equations. It regenerates all tables and exports the calculation for each paired date. The second program checks the exported rows, enumerates 48,960 action profiles in 24 small games, checks 2,048 larger allocations by separate numerical integration, recomputes the private-value roots using log binomial masses, and checks all 1,793,388 individual deviations in the eight two-size examples. These exercises test the worked examples. The limit and sharpness results are proved in the text.
+
+\section*{Acknowledgment}
+Zirun Nie proposed investigating questions in finance with publicly traceable inputs and reproducible calculations. Astra, an OpenAI Codex assistant, selected this question, developed the model and proofs, collected the filing data, wrote and ran both implementations, and drafted and revised the paper. Both implementations have the same origin. 
+
+\begingroup\fontsize{11.4bp}{16bp}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1bp}\setlength{\parsep}{3bp}
+\bibitem{cap}
+A. Capponi, P. Glasserman and M. Weber,
+\href{https://www.financialresearch.gov/working-papers/files/OFRwp-18-04_Swing-Pricing-for-Mutual-Funds.pdf}{Swing pricing for mutual funds: Breaking the feedback loop between fire sales and fund runs},
+Office of Financial Research Working Paper 18-04, August 2018.
+
+\bibitem{com}
+R. Cominetti, M. Scarsini, M. Schröder and N. Stier-Moses,
+\href{https://arxiv.org/abs/2001.02797}{Approximation and convergence of large atomic congestion games},
+arXiv:2001.02797, version 7, 2022.
+
+\bibitem{drs}
+J. Dong, A. Roth and W. J. Su,
+\href{https://arxiv.org/abs/1905.02383}{Gaussian differential privacy},
+arXiv:1905.02383, Appendix A, Proposition A.3.
+
+\bibitem{trust}
+Fidelity Revere Street Trust, Form N-1A, Investment Company Act file 811-07807,
+\href{https://www.sec.gov/Archives/edgar/data/1022695/000102269524000030/filing7652.htm}{Amendment 55}, July 30, 2024,
+and \href{https://www.sec.gov/Archives/edgar/data/1022695/000102269526000038/filing12384.htm}{Amendment 57}, July 30, 2026. See the provisions on mandatory liquidity fees.
+
+\bibitem{records}
+Fidelity Revere Street Trust, Form N-MFP3, Items A.13, A.15--16, A.21--22, B.4 and B.7.
+Fidelity Cash Central Fund, series S000007179,
+\href{https://www.sec.gov/Archives/edgar/data/1022695/000003540226002173/xslN-MFP3_X01/primary_doc.xml}{March 2026},
+\href{https://www.sec.gov/Archives/edgar/data/1022695/000003540226002747/xslN-MFP3_X01/primary_doc.xml}{April 2026},
+\href{https://www.sec.gov/Archives/edgar/data/1022695/000003540226004812/xslN-MFP3_X01/primary_doc.xml}{July 2026}.
+Fidelity Tax-Free Cash Central Fund, series S000007182,
+\href{https://www.sec.gov/Archives/edgar/data/1022695/000175272425132172/xslN-MFP3_X01/primary_doc.xml}{May 2025}.
+
+\bibitem{hk}
+X. Huang and T. Keister,
+\href{https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1160.pdf}{Can redemption fees prevent runs on funds?}
+Federal Reserve Bank of New York Staff Report 1160, August 2025.
+
+\bibitem{keshav}
+V. Keshav,
+\href{https://ssrn.com/abstract=5059805}{Liquidity fees in open-end mutual funds: Theory and evidence},
+MIT Center for Real Estate Research Paper 24/17, December 2024.
+
+\bibitem{kv}
+W. Kets and M. Voorneveld,
+\href{https://arxiv.org/abs/0708.3542}{Congestion, equilibrium and learning: The minority game},
+arXiv:0708.3542, 2007.
+
+\bibitem{ls}
+U. Lewrick and J. Schanz,
+\href{https://www.ijcb.org/sites/default/files/journal/v19n3/ijcb-v19n3-towards-macroprudential-framework-investment-funds-swing-pricing-and-investor-redemptions.pdf}{Towards a macroprudential framework for investment funds: Swing pricing and investor redemptions},
+\emph{International Journal of Central Banking} 19(3), August 2023.
+
+\bibitem{fed}
+Y. Li, N. Panetta and W. Watts,
+\href{https://www.federalreserve.gov/econres/notes/feds-notes/investor-composition-of-money-market-funds-and-its-implications-for-flow-dynamics-20260508.html}{Investor composition of money market funds and its implications for flow dynamics},
+FEDS Notes, Board of Governors of the Federal Reserve System, May 8, 2026.
+
+\bibitem{mop}
+R. Matta, R. Oostdam and E. C. Perotti,
+\href{https://ssrn.com/abstract=5567880}{Sand in the wheels: Addressing runs through contingent fees},
+SSRN 5567880, October 2025.
+
+\bibitem{cfr}
+US Securities and Exchange Commission, \href{https://www.law.cornell.edu/cfr/text/17/270.2a-7}{Money market funds}, 17 CFR \S\,270.2a-7(c)(2)(i)--(iii), via Cornell Legal Information Institute.
+
+\bibitem{sec}
+US Securities and Exchange Commission,
+\href{https://www.sec.gov/files/rules/final/2023/33-11211.pdf}{Money market fund reforms}, final rule, Release 33-11211, July 2023.
+
+\bibitem{form}
+US Securities and Exchange Commission, \href{https://www.sec.gov/files/formn-mfp.pdf}{Form N-MFP}, Parts A and B.
+
+\bibitem{weyl}
+H. Weyl, Über die Gleichverteilung von Zahlen mod. Eins,
+\emph{Mathematische Annalen} 77 (1916), 313--352.
+\end{thebibliography}
+\endgroup
+\end{document}
