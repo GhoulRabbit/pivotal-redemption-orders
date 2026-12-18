@@ -1,5 +1,5 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,booktabs,array,needspace}
 \usepackage{tikz}
@@ -7,13 +7,7 @@
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -33,15 +27,19 @@
 \setlength{\abovedisplayskip}{6bp}
 \setlength{\belowdisplayskip}{6bp}
 \hypersetup{pdftitle={Pivotal orders and the incidence of liquidity fees},pdfauthor={Zirun Nie}}
-
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Pivotal orders and the incidence of liquidity fees\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-14 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 14 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 A single redemption can shift the cost of selling assets from continuing investors to everyone who redeemed that day. We study a fund with a binding fee threshold as the largest order tends to zero. Every Nash equilibrium has the same limiting net outflow. Yet the same investor population can support strict equilibria with sharply different probabilities of a fee. We characterize those probabilities jointly with the distribution of cash needs among sellers. With different order sizes, a low probability of charging the fee can require an inefficient allocation of cash. The decisive scale is how much uncertainty remains when investors trade, measured in units of a single order. Independent private needs select a unique limiting incidence under a support condition. Four US money market fund filings illustrate the separate roles of gross and net redemptions in assessing the cost borne by sellers.
 
